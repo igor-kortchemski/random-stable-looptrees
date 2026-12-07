@@ -22,7 +22,7 @@ correspondence record of the formalization, not a log of Lean edits.
   Corollaries 1.3, 3.2, 3.4, 4.4; and Definition 2.3 (19 statements and one definition).
   The numbered remarks (3.7, 3.11, 4.2, 4.3, 4.6) are expository and outside the scope.
 - **Lean repository and revision:** `igor-kortchemski/random-stable-looptrees`, library and
-  namespace `Looptrees`; revision: the release tagged `v1.0.0`.
+  namespace `Looptrees`; revision: the release tagged `v1.0.1`.
 - **Lean/Mathlib versions:** Lean `v4.35.0`; Mathlib tag `v4.35.0`; random-trees library
   `igor-kortchemski/random-trees-lean` (Lake package `bgw`, namespace `BGW`) pinned at tag
   `v1.0.1`; all dependencies locked in `lake-manifest.json`.
@@ -463,7 +463,7 @@ None of these items affects Theorems 1.1, 1.2 and 4.1, which hold as stated.
 
 ## Verification and assumptions
 
-- **Checked revision:** the release tagged `v1.0.0`. Lean `v4.35.0`, Mathlib `v4.35.0`,
+- **Checked revision:** the release tagged `v1.0.1`. Lean `v4.35.0`, Mathlib `v4.35.0`,
   random-trees `v1.0.1`, as pinned in `lakefile.toml` and `lake-manifest.json`.
 - **Build:** passed: `lake build --wfail Looptrees Solution` (warnings are errors) builds the
   library and the Solution with no warnings. The Challenge is elaborated in the Comparator run
@@ -494,7 +494,7 @@ None of these items affects Theorems 1.1, 1.2 and 4.1, which hold as stated.
   same way, and passed. After the re-audits, the proof
   files of Corollary 1.3 received mechanical changes only (deprecated names, linter
   suggestions), and the freeze check passed after them.
-- **Comparator:** passed (local run on release `v1.0.0`: statement comparison, axiom check,
+- **Comparator:** passed (local run on release `v1.0.1`: statement comparison, axiom check,
   `leanchecker` and NanoDa replay). The Mathlib-only `Challenge.lean` was compared with
   `Solution.lean` under the configuration `comparator.json`: the four main statements, the
   theorem `BGW.Skorokhod.dist_eq_j1Dist`, the 91 construction holes, and one definition hole
@@ -561,7 +561,7 @@ No coverage obligation remains: every in-scope result has a proved declaration. 
 items:
 
 1. **Comparator:** the official Palomar verification has not been run (the local run on
-   release `v1.0.0` passed).
+   release `v1.0.1` passed).
 2. **Paper arguments not checked in Lean:** the bound `d_GH(𝒟ₙ^μ, Loop(τₙ)) ≤ H(τₙ) + 2` (D4);
    the paper's proof of Proposition 3.6 through Lemmas 3.8 and 3.9, with the completion of its
    last step (D5); the replacement proof of Theorem 1.2 (i) (D7) and the repair of the proof of
