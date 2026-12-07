@@ -16,7 +16,7 @@ project:
     Brownian excursion (Theorem 1.2(ii)); and rescaled discrete looptrees of
     random plane trees converge to L_α when their rescaled Łukasiewicz paths
     converge to the excursion and their heights are negligible (Theorem 4.1).
-    The repository also proves the other 15 numbered statements, among them the
+    The repository also proves the other 16 numbered statements, among them the
     scaling limit of Boltzmann dissections with a corrected constant
     (Corollary 1.3), the law of the descents of the two-sided stable process
     (Proposition 3.1), the mean of the largest jump of the excursion
@@ -93,9 +93,9 @@ automation:
       framework: Claude Code coordinator with Claude, Kimi (through Open Math OS) and Gemini workers
       tool_setup: >-
         Lean 4.35.0, Mathlib v4.35.0 and random-trees-lean v1.0.1. Statements
-        were drafted, read back and audited by agents, approved by the author
-        and frozen before proof work; every proof was checked against the frozen
-        statements, and every proof was re-audited by a reviewer from a
+        were drafted, read back and audited by agents; the author reviewed and
+        approved them before proof work, and they were then fixed. Every proof
+        was checked against these statements and re-audited by a reviewer from a
         different model family than its author.
       prompting_notes: >-
         Formalize every numbered statement of the paper, preserving hypotheses,
@@ -122,7 +122,7 @@ fidelity:
     repairs. FORMALIZATION_REPORT.md records every difference and the steps of
     the paper not checked in Lean.
 review:
-  status: agent-audited; statements approved by the author; proofs kernel-checked, not human-reviewed
+  status: agent-audited; statements reviewed and approved by the author; proofs kernel-checked, not human-reviewed
   reviewers:
     - Claude Sonnet 5.5 statement, read-back and proof audit agents
     - Kimi K3.1 Pro proof re-audit agents
@@ -131,11 +131,12 @@ review:
   notes: >-
     The four compared statements had blind read-backs; all statements and
     definitions had several independent statement audits, then the author's
-    approval. Every proof, including the direct applications of library
-    theorems, was re-audited by a reviewer from a different model family than
-    the proof's author. A local run of the Comparator tools (comparison, axiom check,
-    leanchecker and NanoDa replay) passed; the official Palomar preflight has not
-    run.
+    review and approval. Every proof, including the direct applications of
+    library theorems, was re-audited by a reviewer from a different model family
+    than the proof's author. A local run of the Comparator tools (statement
+    comparison, axiom check, leanchecker and NanoDa replay) on release v1.0.0
+    passed; the official Palomar preflight has not been run; CI has not run
+    yet.
 alignment:
   namespace: Looptrees
   statements:
@@ -159,21 +160,65 @@ alignment:
       module: Looptrees.StatementsAux
       status: proved in corrected form
       note: Constant (c|Γ(1−α)|/μ₀)^{1/α}; limit along the n ≥ 2 with positive Boltzmann normalizer.
+    - source: Lemma 2.1
+      lean: Looptrees.min_le_excursionLoopDist, Looptrees.excursionLoopDist_le
+      module: Looptrees.StatementsAux
+      status: proved
+      note: Parts (i) and (ii); the hypothesis r ≠ t of (i) is kept, unused.
+    - source: Proposition 2.2
+      lean: Looptrees.ae_excursionLoopDist_isContinuousPseudoDist, Looptrees.excursionLoopDist_isContinuousPseudoDist
+      module: Looptrees.StatementsAux
+      status: proved
+      note: Almost surely (the paper's form), and for every loop excursion.
     - source: Proposition 3.1
       lean: Looptrees.descentPointMeasure_law, Looptrees.isPoissonRandomMeasure_supremumJumpPointMeasure
       module: Looptrees.StatementsAux
-      status: proved
+      status: proved in restricted form
       note: In (i) the descent times are restricted to those with x_s^0 > 0.
+    - source: Corollary 3.2
+      lean: Looptrees.measure_descentSplitEvent_compl_le
+      module: Looptrees.StatementsAux
+      status: proved
+    - source: Lemma 3.3
+      lean: Looptrees.ae_hasSum_descentCoord
+      module: Looptrees.StatementsAux
+      status: proved
+    - source: Corollary 3.4
+      lean: Looptrees.ae_hasSum_excursionAncestorCoord
+      module: Looptrees.StatementsAux
+      status: proved
+    - source: Proposition 3.5
+      lean: Looptrees.tendsto_levyExcLaw_sqrt_two_brownianExcursion
+      module: Looptrees.StatementsAux
+      status: proved
+      note: Convergence in distribution for the Skorokhod J1 topology.
     - source: Proposition 3.6
       lean: Looptrees.tendsto_levyExcLaw_reversedPath_at_one
       module: Looptrees.StatementsAux
       status: proved in corrected form
       note: Convergence in D([0,2], ℝ) after extending both paths by their value at time 1.
+    - source: Lemma 3.8
+      lean: Looptrees.tendsto_levyExcLaw_uniform_at_one
+      module: Looptrees.StatementsAux
+      status: proved
+    - source: Lemma 3.9
+      lean: Looptrees.tendsto_uniformSingleJumpLaw_at_one
+      module: Looptrees.StatementsAux
+      status: proved
     - source: Proposition 3.10
       lean: Looptrees.integral_maxJump_levyExcLaw
       module: Looptrees.StatementsAux
       status: proved
       note: Existence and uniqueness of β, integrability of the largest jump, and its mean Γ(1−1/α)β.
+    - source: Lemma 3.12
+      lean: Looptrees.stableDensity_le
+      module: Looptrees.StatementsAux
+      status: proved
+      note: The constant does not depend on α.
+    - source: Lemma 3.13
+      lean: Looptrees.ae_eventually_looptreeJumpBarrier
+      module: Looptrees.StatementsAux
+      status: proved
     - source: Theorem 4.1
       lean: Looptrees.invariancePrinciple
       module: Looptrees.Statements

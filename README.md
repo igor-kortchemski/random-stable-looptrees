@@ -2,18 +2,19 @@
 
 [![CI](https://github.com/igor-kortchemski/random-stable-looptrees/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/random-stable-looptrees/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
-Status (December 2026): CI has not yet run on this repository. A local run of the Comparator
-tools on the four compared statements (comparison, axioms, `leanchecker` and NanoDa replay)
-passed; no Comparator workflow is set up yet, and the official Palomar preflight has not run.
+December 2026: a local run of the Comparator tools (statement comparison, axiom check,
+`leanchecker` and NanoDa replay) on release `v1.0.0` passed; the official Palomar preflight has
+not been run; CI has not run yet.
 
 Lean 4 formalization of *Random stable looptrees* by Nicolas Curien and Igor Kortchemski
 ([arXiv:1304.1044v2](https://arxiv.org/abs/1304.1044v2)), published in *Electron. J. Probab.*
 19 (2014), no. 108, 1–35, [doi:10.1214/EJP.v19-2732](https://doi.org/10.1214/EJP.v19-2732), with
 the same numbering. **All 19 numbered statements of the paper (3 theorems, 6 propositions,
 6 lemmas, 4 corollaries) are proved and Definition 2.3 is formalized; Corollary 1.3 and
-Proposition 3.6 are proved in corrected form. The proofs use only the axioms `propext`,
-`Classical.choice` and `Quot.sound`, with no `sorry` outside the Challenge.**
-Links: [statements](Challenge.lean) · [correspondence record](FORMALIZATION_REPORT.md) ·
+Proposition 3.6 are proved in corrected form, and Proposition 3.1(i) with a restricted index
+set. The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`, with no
+`sorry` outside the Challenge.**
+Links: [statements](Looptrees/Statements.lean) · [correspondence record](FORMALIZATION_REPORT.md) ·
 [verification](#verify).
 
 ## Main results
@@ -31,12 +32,12 @@ for the Gromov–Hausdorff topology.
 | Theorem 1.2(i) | [`tendsto_looptreeLaw_one`](Looptrees/Statements.lean#L45) | $\mathcal L_\alpha\to\mathcal C_1$, the circle of length $1$, as $\alpha\downarrow1$ |
 | Theorem 1.2(ii) | [`tendsto_looptreeLaw_two`](Looptrees/Statements.lean#L53) | $\mathcal L_\alpha\to\frac12\mathcal T_2$ as $\alpha\uparrow2$, where $\mathcal T_2$ is the tree coded by $X^{\mathrm{exc},(2)}$, equal in law to $\sqrt2\,\mathbf e$ |
 | Corollary 1.3, corrected | [`tendsto_dissectionGHLaw`](Looptrees/StatementsAux.lean#L64) | Boltzmann dissections: $n^{-1/\alpha}\mathcal D_n^\mu\to(c\lvert\Gamma(1-\alpha)\rvert/\mu_0)^{1/\alpha}\,\mathcal L_\alpha$, along the $n$ for which $\mathcal D_n^\mu$ is defined |
-| Theorem 4.1 | [`invariancePrinciple`](Looptrees/Statements.lean#L64) | if the rescaled Łukasiewicz paths of $\tau_n$ converge to $X^{\mathrm{exc},(\alpha)}$ and $H(\tau_n)/B_n\to0$ in probability, then $B_n^{-1}\,\mathrm{Loop}(\tau_n)\to\mathcal L_\alpha$ |
-| Proposition 3.1 | [`descentPointMeasure_law`](Looptrees/StatementsAux.lean#L131), [`isPoissonRandomMeasure_supremumJumpPointMeasure`](Looptrees/StatementsAux.lean#L145) | the descents of $0$ in the two-sided stable process have the law of the record jumps of the supremum, which form a Poisson point measure |
+| Proposition 3.1 | [`descentPointMeasure_law`](Looptrees/StatementsAux.lean#L131), [`isPoissonRandomMeasure_supremumJumpPointMeasure`](Looptrees/StatementsAux.lean#L145) | (i) the descents of $0$ with $x_s^0>0$ in the two-sided stable process have the law of the record jumps of the supremum; (ii) the record jumps, marked by $(L_s,x_s/u_s,u_s)$, form a Poisson point measure with intensity $dl\,x\Pi(dx)\,\mathbf 1_{[0,1]}(r)dr$ |
 | Proposition 3.6, corrected | [`tendsto_levyExcLaw_reversedPath_at_one`](Looptrees/StatementsAux.lean#L216) | as $\alpha\downarrow1$, the time-reversed excursion converges to $t\,\mathbf 1_{t<1}$ in $D([0,2],\mathbb R)$, both paths extended by their value at time $1$ |
-| Proposition 3.10 | [`integral_maxJump_levyExcLaw`](Looptrees/StatementsAux.lean#L252) | the largest jump $\Delta^*$ of $X^{\mathrm{exc},(\alpha)}$ is integrable and $E[\Delta^*]=\Gamma(1-1/\alpha)\,\beta$ |
-| Corollary 4.4 | [`ae_exists_segment_codedLooptree`](Looptrees/StatementsAux.lean#L289) | almost surely, any two points of $\mathcal L_\alpha$ are joined by a geodesic segment; hence $\mathcal L_\alpha$ is a length space |
-| Proposition 4.5 | [`dualTree_dissectionPMF_eq_cond`](Looptrees/StatementsAux.lean#L308) | the dual tree of $\mathcal D_n^\mu$ is a Galton–Watson tree conditioned to have $n$ leaves |
+| Proposition 3.10 | [`integral_maxJump_levyExcLaw`](Looptrees/StatementsAux.lean#L252) | the largest jump $\Delta^*$ of $X^{\mathrm{exc},(\alpha)}$ is integrable and $E[\Delta^*]=\Gamma(1-1/\alpha)\,\beta$, with $\beta>0$ the unique root of $\sum_{n\ge0}(-1)^n\beta^n/((n-\alpha)\,n!)=0$ |
+| Theorem 4.1 | [`invariancePrinciple`](Looptrees/Statements.lean#L64) | if the rescaled Łukasiewicz paths of $\tau_n$ converge to $X^{\mathrm{exc},(\alpha)}$ and $H(\tau_n)/B_n\to0$ in probability, then $B_n^{-1}\,\mathrm{Loop}(\tau_n)\to\mathcal L_\alpha$ |
+| Corollary 4.4 | [`ae_exists_segment_codedLooptree`](Looptrees/StatementsAux.lean#L289) | almost surely, any two points of $\mathcal L_\alpha$ are joined by a geodesic segment; hence $\mathcal L_\alpha$ is a length space (stronger than the printed length-space statement) |
+| Proposition 4.5 | [`dualTree_dissectionPMF_eq_cond`](Looptrees/StatementsAux.lean#L308) | for $\mu$ on $\{0,2,3,\dots\}$ and $n\ge2$ with $\mathrm{GW}_\mu(\lambda=n)>0$, the dual tree of $\mathcal D_n^\mu$ is a Galton–Watson tree conditioned to have $n$ leaves |
 
 Two statements are false as printed and are proved in corrected form: in Corollary 1.3 the paper
 prints the constant $(c\mu_0\lvert\Gamma(1-\alpha)\rvert)^{-1/\alpha}$, and for periodic $\mu$
@@ -96,7 +97,8 @@ both with the toolchain's `leanexport`, checks that the declarations of
 in `leanchecker` and NanoDa, and writes logs and `result.json` there. It runs without the Linux
 sandbox of `lake comparator` and is not an official Palomar report. The
 [CI workflow](.github/workflows/lean_action_ci.yml) runs the build above, elaborates the
-Challenge and checks the axioms of all 23 numbered declarations; it does not run Comparator.
+Challenge and checks the axioms of the 23 declarations that state the 19 numbered results; it
+does not run Comparator.
 To browse the code, open the cloned folder in VS Code with the Lean 4 extension.
 
 ## How it was made
@@ -104,9 +106,9 @@ To browse the code, open the cloned folder in VS Code with the Lean 4 extension.
 The formalization was produced with AI assistance under the direction of Igor Kortchemski, a
 coauthor of the paper: Claude Code with Claude Opus 5.5 as coordinator, and workers that wrote
 and audited proofs from several model families: Claude (Opus 5.5, Sonnet 5.5), Kimi K3.1 Pro
-through Open Math OS, and Gemini 4 Carbon; GPT-6.2 Astra reviewed statements. The author approved
-the statements before proof work; they were then frozen, and every proof was checked against
-the frozen statements. Every proof, including the direct applications of library theorems,
+through Open Math OS, and Gemini 4 Carbon; GPT-6.2 Astra reviewed statements. The author
+reviewed and approved the statements before proof work; they were then fixed, and every proof
+was checked against them. Every proof, including the direct applications of library theorems,
 was re-audited by a reviewer from a different model family than its author. The Lean kernel
 checks the proofs;
 no human line-by-line review of the proofs is claimed.

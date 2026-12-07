@@ -16,14 +16,13 @@ correspondence record of the formalization, not a log of Lean edits.
   which is the journal's typeset version. Results are cited by their printed numbers in that
   version.
 - **Publication status:** published, Electron. J. Probab. 19 (2014), no. 108,
-  DOI 10.1214/EJP.v19-2732. A corrigendum keyed to arXiv v2 is in preparation (see
-  "Corrections to the paper").
+  DOI 10.1214/EJP.v19-2732.
 - **Declared formalization scope:** every numbered statement of the paper: Theorems 1.1, 1.2,
   4.1; Propositions 2.2, 3.1, 3.5, 3.6, 3.10, 4.5; Lemmas 2.1, 3.3, 3.8, 3.9, 3.12, 3.13;
   Corollaries 1.3, 3.2, 3.4, 4.4; and Definition 2.3 (19 statements and one definition).
   The numbered remarks (3.7, 3.11, 4.2, 4.3, 4.6) are expository and outside the scope.
 - **Lean repository and revision:** `igor-kortchemski/random-stable-looptrees`, library and
-  namespace `Looptrees`; revision: [revision] (set at publication).
+  namespace `Looptrees`; revision: the release tagged `v1.0.0`.
 - **Lean/Mathlib versions:** Lean `v4.35.0`; Mathlib tag `v4.35.0`; random-trees library
   `igor-kortchemski/random-trees-lean` (Lake package `bgw`, namespace `BGW`) pinned at tag
   `v1.0.1`; all dependencies locked in `lake-manifest.json`.
@@ -178,7 +177,7 @@ those the main statements rest on; they are restated, with Mathlib imports only,
   in the proof).
 - **Mathematical effect:** correction; the Lean statement proves the corrected constant.
 - **Paper argument checked:** yes, apart from the bound of D4.
-- **Manuscript action:** corrigendum (corrected statement and `Bₙ`).
+- **Correction to the paper:** yes (corrected statement and `Bₙ`).
 
 ### D2 — Corollary 1.3: the limit along admissible `n`
 
@@ -193,7 +192,7 @@ those the main statements rest on; they are restated, with Mathlib imports only,
 - **Mathematical effect:** restricted form, which is the intended statement; for aperiodic `μ`
   it agrees with the printed one.
 - **Paper argument checked:** yes.
-- **Manuscript action:** corrigendum (part of the corrected Corollary 1.3, with D1).
+- **Correction to the paper:** yes (part of the corrected Corollary 1.3, with D1).
 
 ### D3 — Corollary 1.3, proof: `Bₙ²/n → 0`
 
@@ -204,7 +203,7 @@ those the main statements rest on; they are restated, with Mathlib imports only,
 - **Mathematical effect:** none on the statement. The formal proof gets `H(τₙ)/Bₙ → 0` in
   probability from the library (`tendsto_height_div_det`).
 - **Paper argument checked:** yes.
-- **Manuscript action:** corrigendum (local correction).
+- **Correction to the paper:** yes (local correction).
 
 ### D4 — Corollary 1.3, proof: comparison of `𝒟ₙ^μ` with a discrete looptree
 
@@ -221,7 +220,7 @@ those the main statements rest on; they are restated, with Mathlib imports only,
 - **Classification:** formalization choice.
 - **Mathematical effect:** different bound, same conclusion.
 - **Paper argument checked:** partly; the paper's bound `H + 2` was not formalized.
-- **Manuscript action:** none.
+- **Correction to the paper:** none.
 
 ### D5 — Proposition 3.6: false as printed; corrected statement
 
@@ -242,9 +241,9 @@ those the main statements rest on; they are restated, with Mathlib imports only,
 - **Paper argument checked:** not in Lean; the formal proof goes through the library's alignment
   result, not through the paper's argument from Lemmas 3.8 and 3.9. The paper's proof is
   unaffected up to its last step (the Vervaat transform), which must be completed by a
-  continuity property of the reversed Vervaat transform at the limit bridge; the corrigendum
-  gives this completion. It was checked by an independent correction audit, not in Lean.
-- **Manuscript action:** corrigendum (corrected statement). The paper derives Theorem 1.2 (i)
+  continuity property of the reversed Vervaat transform at the limit bridge. The completion of
+  this step was checked by an independent audit only, not in Lean.
+- **Correction to the paper:** yes (corrected statement). The paper derives Theorem 1.2 (i)
   from Proposition 3.6 as printed (D7). Theorem 1.2 (i) is proved here without it (D6), so the
   theorem is unaffected.
 
@@ -259,7 +258,7 @@ those the main statements rest on; they are restated, with Mathlib imports only,
 - **Classification:** formalization choice (alternative proof).
 - **Mathematical effect:** different proof route; same statement.
 - **Paper argument checked:** no (see D7).
-- **Manuscript action:** none.
+- **Correction to the paper:** none.
 
 ### D7 — Theorem 1.2 (i), proof: the limit of the distances
 
@@ -273,10 +272,10 @@ those the main statements rest on; they are restated, with Mathlib imports only,
   written does not prove Theorem 1.2 (i).
 - **Classification:** error in the paper (proof; the statement is unaffected).
 - **Mathematical effect:** none on the statement, which is proved here by another route (D6).
-- **Paper argument checked:** this step only. The corrigendum gives a replacement proof that
-  uses only the corrected Proposition 3.6, Lemma 2.1 (ii) and the description of the loops; it
-  was checked by an independent correction audit, not in Lean.
-- **Manuscript action:** corrigendum (repair of the proof).
+- **Paper argument checked:** this step only. A replacement proof uses only the corrected
+  Proposition 3.6, Lemma 2.1 (ii) and the description of the loops; this replacement proof was
+  checked by an independent audit only, not in Lean.
+- **Correction to the paper:** yes (repair of the proof).
 
 ### D8 — Theorem 1.1, upper bound: transfer from the process to the excursion
 
@@ -296,7 +295,7 @@ those the main statements rest on; they are restated, with Mathlib imports only,
 - **Mathematical effect:** none on the statement.
 - **Paper argument checked:** partly (the covering argument and (vers1bis); the omitted transfer
   is replaced).
-- **Manuscript action:** none.
+- **Correction to the paper:** none.
 
 ### D9 — Proposition 3.10: the input on the Itô measure
 
@@ -320,7 +319,7 @@ those the main statements rest on; they are restated, with Mathlib imports only,
 - **Mathematical effect:** none on the statement. The formal proof uses the paper's equation for
   `β`, so it confirms that this equation defines the right constant.
 - **Paper argument checked:** yes for the scaling computation; the cited input is proved here.
-- **Manuscript action:** corrigendum (bibliographical: the fact used follows from Bertoin 2011,
+- **Correction to the paper:** yes (bibliographical: the fact used follows from Bertoin 2011,
   Lemma 1, and the Poisson structure of the excursions).
 
 ### D10 — Proposition 3.10: integrability and `β` in the statement
@@ -334,7 +333,7 @@ those the main statements rest on; they are restated, with Mathlib imports only,
 - **Classification:** formalization choice (added content).
 - **Mathematical effect:** stronger statement.
 - **Paper argument checked:** yes.
-- **Manuscript action:** none.
+- **Correction to the paper:** none.
 
 ### D11 — Proposition 3.1 (i): the index set
 
@@ -350,7 +349,7 @@ those the main statements rest on; they are restated, with Mathlib imports only,
 - **Mathematical effect:** corrected (restricted) form, which is the content used (Corollary 3.2
   concerns `x_s^0 ≥ ε^{1/α+η} > 0`).
 - **Paper argument checked:** yes.
-- **Manuscript action:** corrigendum (corrected statement; `u_s^t` defined only when
+- **Correction to the paper:** yes (corrected statement; `u_s^t` defined only when
   `ΔY_s > 0`).
 
 ### D12 — Corollary 4.4: geodesic segments
@@ -365,7 +364,7 @@ those the main statements rest on; they are restated, with Mathlib imports only,
   (`ae_hasMidpoints_codedLooptree`) and compactness.
 - **Paper argument checked:** not compared with the library proof. The paper's argument does not
   apply as written (D16).
-- **Manuscript action:** none for the statement; see D16 for the proof.
+- **Correction to the paper:** none for the statement; see D16 for the proof.
 
 ### D13 — Unused hypotheses kept: Lemma 2.1 (i) and Proposition 4.5
 
@@ -380,7 +379,7 @@ those the main statements rest on; they are restated, with Mathlib imports only,
 - **Classification:** formalization choice.
 - **Mathematical effect:** none (the proved results are stronger than stated).
 - **Paper argument checked:** yes.
-- **Manuscript action:** none.
+- **Correction to the paper:** none.
 
 ### D14 — Lemma 3.12: reading of the constant
 
@@ -393,7 +392,7 @@ those the main statements rest on; they are restated, with Mathlib imports only,
 - **Classification:** typographical ("does depend" for "does not depend").
 - **Mathematical effect:** none.
 - **Paper argument checked:** yes (Fourier bound with uniform domination).
-- **Manuscript action:** corrigendum (typographical).
+- **Correction to the paper:** yes (typographical).
 
 ### D15 — Proposition 3.5: topology
 
@@ -405,7 +404,7 @@ those the main statements rest on; they are restated, with Mathlib imports only,
 - **Classification:** formalization choice.
 - **Mathematical effect:** none.
 - **Paper argument checked:** not compared (library theorem).
-- **Manuscript action:** none.
+- **Correction to the paper:** none.
 
 ### D16 — Corollary 4.4, proof: the cited theorem
 
@@ -421,8 +420,8 @@ those the main statements rest on; they are restated, with Mathlib imports only,
   have the same limit and the cited theorem applies to them.
 - **Classification:** error in the paper (proof; the statement is unaffected).
 - **Mathematical effect:** none on the statement.
-- **Paper argument checked:** this step, by an independent correction audit; not in Lean.
-- **Manuscript action:** corrigendum (repair of the proof).
+- **Paper argument checked:** this step, checked by an independent audit only, not in Lean.
+- **Correction to the paper:** yes (repair of the proof).
 
 ### Cited works
 
@@ -431,8 +430,8 @@ citation in D9 is a reference imprecision of the paper, not an error of the cite
 
 ## Corrections to the paper
 
-A corrigendum keyed to arXiv v2 is in preparation. Each of the items below was confirmed by an
-independent correction audit. The confirmed items, by class:
+The items below are corrections to the printed paper (arXiv v2); each was confirmed by an
+independent audit. By class:
 
 - **Corrections to statements** (the corrected forms are proved in Lean):
   - Corollary 1.3: the constant is `(c|Γ(1−α)|/μ₀)^{1/α}`, not `(cμ₀|Γ(1−α)|)^{−1/α}` (D1),
@@ -441,10 +440,10 @@ independent correction audit. The confirmed items, by class:
     defined only when `ΔY_s > 0` (D11).
   - Proposition 3.6: false as printed; corrected by extending the paths to `[0,2]` (D5).
 - **Repairs to proofs** (the statements hold as printed and are proved in Lean by other routes;
-  the repairs themselves are not formalized):
+  the repairs themselves were checked by an independent audit only, not in Lean):
   - Theorem 1.2 (i): the limit of the distances is the circle distance, the separate
     convergences fail, and the proof relies on Proposition 3.6 as printed; a replacement proof
-    from the corrected Proposition 3.6 is given (D7).
+    uses the corrected Proposition 3.6 (D7).
   - Corollary 4.4: the cited theorem on limits of length spaces does not apply to finite metric
     spaces; the repair goes through the metric graphs of `Loop(τₙ)` (D16).
 - **Local correction:** proof of Corollary 1.3, `n/Bₙ² → 0` for `Bₙ²/n → 0` (D3).
@@ -464,11 +463,11 @@ None of these items affects Theorems 1.1, 1.2 and 4.1, which hold as stated.
 
 ## Verification and assumptions
 
-- **Checked revision:** [revision] (set at publication). Lean `v4.35.0`, Mathlib `v4.35.0`,
+- **Checked revision:** the release tagged `v1.0.0`. Lean `v4.35.0`, Mathlib `v4.35.0`,
   random-trees `v1.0.1`, as pinned in `lakefile.toml` and `lake-manifest.json`.
 - **Build:** passed: `lake build --wfail Looptrees Solution` (warnings are errors) builds the
   library and the Solution with no warnings. The Challenge is elaborated in the Comparator run
-  below.
+  below. The repository's CI workflow (build and axiom check) has not run yet.
 - **Axioms:** passed: every one of the 23 frozen statements depends exactly on the axioms
   `propext`, `Classical.choice`, `Quot.sound` (`#print axioms`); no `sorryAx` and no other
   axiom. Checked in the full freeze check and again in the Comparator run.
@@ -495,15 +494,16 @@ None of these items affects Theorems 1.1, 1.2 and 4.1, which hold as stated.
   same way, and passed. After the re-audits, the proof
   files of Corollary 1.3 received mechanical changes only (deprecated names, linter
   suggestions), and the freeze check passed after them.
-- **Comparator:** passed (local run). The Mathlib-only `Challenge.lean` was compared with
+- **Comparator:** passed (local run on release `v1.0.0`: statement comparison, axiom check,
+  `leanchecker` and NanoDa replay). The Mathlib-only `Challenge.lean` was compared with
   `Solution.lean` under the configuration `comparator.json`: the four main statements, the
   theorem `BGW.Skorokhod.dist_eq_j1Dist`, the 91 construction holes, and one definition hole
   (the metric space structure of `D 1 ℝ`). The statements and all reachable constants match,
   and only permitted axioms are used. This is a local run of the same tools, not the official
-  Palomar report, which is to be produced at publication.
-- **Kernel replay:** passed: the Comparator run replayed the declarations in the kernel with
-  `leanchecker` and with NanoDa, both without error. The official deposit verification is to
-  be run at publication.
+  Palomar report; the official Palomar preflight has not been run.
+- **Kernel replay:** passed: the local Comparator run replayed the declarations in the kernel
+  with `leanchecker` and with NanoDa, both without error. The official Palomar verification has
+  not been run.
 
 Building and kernel checking show that the Lean statements are proved from the listed axioms;
 they do not show that the statements say what the paper says, and a Challenge and a Solution
@@ -540,7 +540,7 @@ are not Comparator targets.
 
 The author, I. Kortchemski, made the human decisions: the scope (every numbered statement,
 including Proposition 3.10), the form of Corollary 4.4, the rule that a statement false as
-printed is proved in corrected form and reported in the corrigendum, the approval of the
+printed is proved in corrected form and recorded in the corrections list, the approval of the
 statements (including D1 and D5), and keeping the paper's unused hypotheses (D13). The
 statements and proofs were written with AI assistance: AI systems of several families drafted
 statements, wrote proofs, and served as independent reviewers (statement read-backs, audits,
@@ -548,8 +548,8 @@ re-audits of proofs), under a coordinating agent. Each proof passed the freeze c
 proofs written for this formalization and the library wrappers of Theorems 1.2 (i) and 4.1
 were also re-audited independently (see "Verification and assumptions"). The proofs reuse the
 random-trees library by I. Kortchemski. The proof of Lemma 3.12 is ported from a private lemma
-of that library. The corrections to the paper were drafted with AI assistance from the errors
-recorded here, and each was confirmed by an independent correction audit.
+of that library. Each correction to the paper listed here was confirmed by an independent
+audit.
 
 A different Lean proof can verify a result without verifying the written argument it bypasses.
 The alternative routes are recorded in D6, D8, D9 and D12, and the steps of the paper not
@@ -560,14 +560,12 @@ checked in Lean in D4, D5, D7 and D16.
 No coverage obligation remains: every in-scope result has a proved declaration. Remaining
 items:
 
-1. **Comparator:** the official Palomar run on the published revision (the local run passed).
-2. **Corrigendum:** in preparation; link it here once it is published.
-3. **Paper arguments not checked in Lean:** the bound `d_GH(𝒟ₙ^μ, Loop(τₙ)) ≤ H(τₙ) + 2` (D4);
+1. **Comparator:** the official Palomar verification has not been run (the local run on
+   release `v1.0.0` passed).
+2. **Paper arguments not checked in Lean:** the bound `d_GH(𝒟ₙ^μ, Loop(τₙ)) ≤ H(τₙ) + 2` (D4);
    the paper's proof of Proposition 3.6 through Lemmas 3.8 and 3.9, with the completion of its
-   last step given in the corrigendum (D5); the corrigendum's replacement proof of
-   Theorem 1.2 (i) (D7) and its repair of the proof of Corollary 4.4 (D16), checked by an
-   independent correction audit only; the route of the library's proof of Theorem 1.2 (ii), not
-   compared with the paper's step by step.
-4. **Release:** set the revision in this report ("[revision]").
-5. **Remarks** 3.7, 3.11, 4.2, 4.3 and 4.6 are outside the scope. Remark 4.6 states a re-rooting
+   last step (D5); the replacement proof of Theorem 1.2 (i) (D7) and the repair of the proof of
+   Corollary 4.4 (D16), checked by an independent audit only, not in Lean; the route of the
+   library's proof of Theorem 1.2 (ii), not compared with the paper's step by step.
+3. **Remarks** 3.7, 3.11, 4.2, 4.3 and 4.6 are outside the scope. Remark 4.6 states a re-rooting
    property without proof; it is not formalized.
