@@ -1,0 +1,191 @@
+# Metadata of the formalization, schema v0.4.
+version: v0.4
+project:
+  name: Random stable looptrees
+  description: >-
+    Lean 4 formalization of every numbered statement of "Random stable looptrees"
+    by Nicolas Curien and Igor Kortchemski. For α in (1,2), the stable looptree
+    L_α is the metric space coded by the normalized excursion of the spectrally
+    positive α-stable Lévy process, in which every jump becomes a loop of that
+    length (Definition 2.3). Four results are compared with a Mathlib-only
+    statement file: almost surely L_α is compact with Hausdorff dimension α
+    (Theorem 1.1); as α decreases to 1, L_α converges in distribution for the
+    Gromov–Hausdorff topology to the circle of length 1 (Theorem 1.2(i)); as α
+    increases to 2, it converges to half the tree coded by the normalized
+    excursion of index 2, that is to (1/2)·T_2 with T_2 coded by √2 times the
+    Brownian excursion (Theorem 1.2(ii)); and rescaled discrete looptrees of
+    random plane trees converge to L_α when their rescaled Łukasiewicz paths
+    converge to the excursion and their heights are negligible (Theorem 4.1).
+    The repository also proves the other 15 numbered statements, among them the
+    scaling limit of Boltzmann dissections with a corrected constant
+    (Corollary 1.3), the law of the descents of the two-sided stable process
+    (Proposition 3.1), the mean of the largest jump of the excursion
+    (Proposition 3.10) and the length-space property of L_α in geodesic form
+    (Corollary 4.4).
+  authors:
+    - Igor Kortchemski
+  license: Apache-2.0
+  responsible_maintainers:
+    - Igor Kortchemski
+classification:
+  arxiv: [math.PR]
+  msc2020: [60G51, 60J80, 60F17, 05C05, 28A80]
+sources:
+  - title: Random stable looptrees
+    authors: [Nicolas Curien, Igor Kortchemski]
+    id: arXiv:1304.1044v2
+    type: paper
+    location: https://arxiv.org/abs/1304.1044v2
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Published as Electron. J. Probab. 19 (2014), no. 108, 1–35,
+      doi:10.1214/EJP.v19-2732, with the same numbering of results. The paper is
+      not redistributed in this repository and is not covered by the code
+      license. Corrections to the paper are listed in FORMALIZATION_REPORT.md.
+related_formalizations:
+  - id: https://github.com/igor-kortchemski/random-trees-lean
+    relationship: uses
+    note: >-
+      The random-trees library by Igor Kortchemski (Apache-2.0), a Lake Git
+      dependency pinned at v1.0.1, commit 3fe0ebb65a83f140bcdc288df6a00d659476cba3.
+      It supplies the Skorokhod space, the stable processes and excursions, the
+      coded looptrees and their Gromov–Hausdorff laws, plane trees and
+      dissections; several results are proved there, and the statements here
+      restate them in the paper's form. The Challenge restates the definitions it
+      needs with Mathlib imports only.
+status:
+  scope: >-
+    The compared targets, listed in comparator.json and restated in
+    Challenge.lean, are Theorem 1.1 (Looptrees.hausdorffDimension), Theorem
+    1.2(i) (Looptrees.tendsto_looptreeLaw_one), Theorem 1.2(ii)
+    (Looptrees.tendsto_looptreeLaw_two) and Theorem 4.1
+    (Looptrees.invariancePrinciple). The Challenge imports only Mathlib and
+    restates every definition these statements reach. Its deliberate holes,
+    excluded from the counts below, are the four statements, 91 construction
+    facts used inside definitions, and the metric space instance of the
+    Skorokhod space D 1 ℝ, whose distance is fixed to the J1 distance by the
+    additional compared theorem BGW.Skorokhod.dist_eq_j1Dist. The repository
+    proves all 19 numbered statements of the paper (Theorems 1.1, 1.2, 4.1;
+    Propositions 2.2, 3.1, 3.5, 3.6, 3.10, 4.5; Lemmas 2.1, 3.3, 3.8, 3.9,
+    3.12, 3.13; Corollaries 1.3, 3.2, 3.4, 4.4) and formalizes Definition 2.3;
+    the numbered remarks are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Looptrees.hausdorffDimension
+      file: Looptrees/Statements.lean
+      comparator_config: comparator.json
+    - declaration: Looptrees.tendsto_looptreeLaw_one
+      file: Looptrees/Statements.lean
+      comparator_config: comparator.json
+    - declaration: Looptrees.tendsto_looptreeLaw_two
+      file: Looptrees/Statements.lean
+      comparator_config: comparator.json
+    - declaration: Looptrees.invariancePrinciple
+      file: Looptrees/Statements.lean
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [claude-opus-5-5, claude-sonnet-5-5, moonshotai/kimi-k3.1-pro, gemini-4-carbon, gpt-6.2-astra]
+      framework: Claude Code coordinator with Claude, Kimi (through Open Math OS) and Gemini workers
+      tool_setup: >-
+        Lean 4.35.0, Mathlib v4.35.0 and random-trees-lean v1.0.1. Statements
+        were drafted, read back and audited by agents, approved by the author
+        and frozen before proof work; every proof was checked against the frozen
+        statements, and every proof was re-audited by a reviewer from a
+        different model family than its author.
+      prompting_notes: >-
+        Formalize every numbered statement of the paper, preserving hypotheses,
+        quantifiers and boundary cases; when a printed statement is false, prove
+        the corrected statement and record the correction.
+  notes: >-
+    The code and documentation were produced with AI assistance under the
+    direction of Igor Kortchemski, a coauthor of the paper. Agent audits are not
+    human peer review, and no human line-by-line review of the proofs is claimed.
+fidelity:
+  divergences: >-
+    Corollary 1.3 is proved with the constant (c|Γ(1−α)|/μ₀)^{1/α} instead of
+    the printed (cμ₀|Γ(1−α)|)^{−1/α}, along the n for which the dissection is
+    defined (for periodic μ it is undefined for infinitely many n). Proposition
+    3.6 is false as printed (no excursion is J1-close on [0,1] to a path jumping
+    at the endpoint 1); it is proved with both paths extended to [0,2] by their
+    value at time 1. Proposition 3.1(i) restricts the descent times to those with
+    x_s^0 > 0. Corollary 4.4 is proved in the stronger form that any two points
+    are joined by a geodesic segment; Proposition 3.10 also asserts
+    integrability; Proposition 3.5 uses the J1 topology. In Theorem 1.2(ii) the
+    limit (1/2)·T_2 is coded by half the normalized excursion of index 2. The
+    statements of Theorems 1.1, 1.2 and 4.1 are as printed; Theorem 1.2(i) and
+    Corollary 4.4 are proved by routes other than the paper's, whose proofs need
+    repairs. FORMALIZATION_REPORT.md records every difference and the steps of
+    the paper not checked in Lean.
+review:
+  status: agent-audited; statements approved by the author; proofs kernel-checked, not human-reviewed
+  reviewers:
+    - Claude Sonnet 5.5 statement, read-back and proof audit agents
+    - Kimi K3.1 Pro proof re-audit agents
+    - Gemini 4 Carbon statement and proof audit agents
+    - GPT-6.2 Astra statement review
+  notes: >-
+    The four compared statements had blind read-backs; all statements and
+    definitions had several independent statement audits, then the author's
+    approval. Every proof, including the direct applications of library
+    theorems, was re-audited by a reviewer from a different model family than
+    the proof's author. A local run of the Comparator tools (comparison, axiom check,
+    leanchecker and NanoDa replay) passed; the official Palomar preflight has not
+    run.
+alignment:
+  namespace: Looptrees
+  statements:
+    - source: Theorem 1.1
+      lean: Looptrees.hausdorffDimension
+      module: Looptrees.Statements
+      status: proved
+      note: Almost surely, the coded looptree is compact and its Hausdorff dimension is α.
+    - source: Theorem 1.2 (i)
+      lean: Looptrees.tendsto_looptreeLaw_one
+      module: Looptrees.Statements
+      status: proved
+      note: Convergence of laws on the Gromov–Hausdorff space to the circle of length 1 as α → 1+.
+    - source: Theorem 1.2 (ii)
+      lean: Looptrees.tendsto_looptreeLaw_two
+      module: Looptrees.Statements
+      status: proved
+      note: Convergence as α → 2− to the tree coded by half the normalized excursion of index 2.
+    - source: Corollary 1.3
+      lean: Looptrees.tendsto_dissectionGHLaw
+      module: Looptrees.StatementsAux
+      status: proved in corrected form
+      note: Constant (c|Γ(1−α)|/μ₀)^{1/α}; limit along the n ≥ 2 with positive Boltzmann normalizer.
+    - source: Proposition 3.1
+      lean: Looptrees.descentPointMeasure_law, Looptrees.isPoissonRandomMeasure_supremumJumpPointMeasure
+      module: Looptrees.StatementsAux
+      status: proved
+      note: In (i) the descent times are restricted to those with x_s^0 > 0.
+    - source: Proposition 3.6
+      lean: Looptrees.tendsto_levyExcLaw_reversedPath_at_one
+      module: Looptrees.StatementsAux
+      status: proved in corrected form
+      note: Convergence in D([0,2], ℝ) after extending both paths by their value at time 1.
+    - source: Proposition 3.10
+      lean: Looptrees.integral_maxJump_levyExcLaw
+      module: Looptrees.StatementsAux
+      status: proved
+      note: Existence and uniqueness of β, integrability of the largest jump, and its mean Γ(1−1/α)β.
+    - source: Theorem 4.1
+      lean: Looptrees.invariancePrinciple
+      module: Looptrees.Statements
+      status: proved
+    - source: Corollary 4.4
+      lean: Looptrees.ae_exists_segment_codedLooptree
+      module: Looptrees.StatementsAux
+      status: proved
+      note: Stronger form; almost surely any two points are joined by a geodesic segment.
+    - source: Proposition 4.5
+      lean: Looptrees.dualTree_dissectionPMF_eq_cond
+      module: Looptrees.StatementsAux
+      status: proved
+acknowledgements: >-
+  Lean, Mathlib and the random-trees library.
