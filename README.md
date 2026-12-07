@@ -4,7 +4,7 @@
 
 December 2026: a local run of the Comparator tools (statement comparison, axiom check,
 `leanchecker` and NanoDa replay) on release `v1.0.0` passed; the official Palomar preflight has
-not been run; CI has not run yet.
+not been run. The CI badge above shows the build of the current `main`.
 
 Lean 4 formalization of *Random stable looptrees* by Nicolas Curien and Igor Kortchemski
 ([arXiv:1304.1044v2](https://arxiv.org/abs/1304.1044v2)), published in *Electron. J. Probab.*
