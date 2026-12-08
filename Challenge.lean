@@ -34,7 +34,9 @@ the Solution must fill with a proof of exactly this statement; Comparator checks
   value is not compared; it is pinned down by the extra compared theorem `dist_eq_j1Dist`
   (a metric space structure is determined by its distance).
 
-A few local notations spell instance paths of the full formalization; they change no value.
+A few local notations spell instance paths of the full formalization; they change no value. The three
+`edist_dist` holes mention Mathlib's private lemma `dist_nonneg'` (from the default `edist` of a pseudometric
+space), named with `open private` (its private-in-public warning is switched off on these three statements).
 -/
 
 @[expose] public section
@@ -88,12 +90,15 @@ structure D (T : ℝ) (E : Type*) [TopologicalSpace E] where
   /-- The path is càdlàg. -/
   isCadlag' : IsCadlag toFun
 
+theorem instFunLikeDElemRealIccOfNat._proof_1.{u_1} : ∀ {T : ℝ} {E : Type u_1} [inst : TopologicalSpace E]
+    (f g : D T E), f.toFun = g.toFun → f = g := by sorry
+
 variable {T : ℝ} {E : Type*}
 
 /-- Evaluation of a càdlàg path as its underlying function. -/
-instance [TopologicalSpace E] : FunLike (D T E) (Set.Icc (0 : ℝ) T) E where
+instance instFunLikeDElemRealIccOfNat [TopologicalSpace E] : FunLike (D T E) (Set.Icc (0 : ℝ) T) E where
   coe := D.toFun
-  coe_injective f g h := by cases f; cases g; congr
+  coe_injective f g h := BGW.Skorokhod.instFunLikeDElemRealIccOfNat._proof_1 f g h
 end BGW.Skorokhod
 local notation "paths[" T "]" => @BGW.Skorokhod.D T ℝ (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
 /-- Increasing order isomorphisms of the interval `[0,T]`. -/
@@ -506,13 +511,56 @@ theorem excursionLoopDist_triangle (f : D 1 ℝ) (hf : IsLoopExcursion f) (s t u
 structure LoopCodingPoint (e : LoopExcursion) where
   /-- The represented time. -/
   time : unitInterval
-/-- The pseudometric `d` on `[0,1]`. -/
+set_option backward.privateInPublic.warn false in
+open private dist_nonneg' from Mathlib.Topology.MetricSpace.Pseudo.Defs in
+theorem LoopCodingPoint.instPseudoMetricSpace._proof_1 : ∀ (e : LoopExcursion) (x y : LoopCodingPoint e),
+    ((NNReal.mk ((fun (s t : LoopCodingPoint e) => excursionLoopDist e.1 s.time t.time) x y)
+        (dist_nonneg' (x := x) (y := y) (fun (s t : LoopCodingPoint e) => excursionLoopDist e.1 s.time t.time)
+          (fun s => excursionLoopDist_self e.1 e.2 s.time) (fun s t => excursionLoopDist_comm e.1 e.2 s.time t.time)
+          (fun s t u => excursionLoopDist_triangle e.1 e.2 s.time t.time u.time)) : ℝ≥0) : ℝ≥0∞) =
+      ENNReal.ofReal (excursionLoopDist e.1 x.time y.time) := by sorry
+theorem LoopCodingPoint.instPseudoMetricSpace._proof_2 : ∀ (e : LoopExcursion),
+    @uniformity (LoopCodingPoint e) (UniformSpace.ofDist
+      (fun (s t : LoopCodingPoint e) => excursionLoopDist e.1 s.time t.time)
+      (fun s => excursionLoopDist_self e.1 e.2 s.time) (fun s t => excursionLoopDist_comm e.1 e.2 s.time t.time)
+      (fun s t u => excursionLoopDist_triangle e.1 e.2 s.time t.time u.time)) =
+      ⨅ (ε : ℝ), ⨅ (_ : ε > 0),
+        𝓟 {p : LoopCodingPoint e × LoopCodingPoint e | excursionLoopDist e.1 p.1.time p.2.time < ε} := by sorry
+theorem LoopCodingPoint.instPseudoMetricSpace._proof_3 : ∀ (e : LoopExcursion),
+    (@Bornology.cobounded (LoopCodingPoint e) (Bornology.ofDist
+      (fun (s t : LoopCodingPoint e) => excursionLoopDist e.1 s.time t.time)
+      (fun s t => excursionLoopDist_comm e.1 e.2 s.time t.time)
+      (fun s t u => excursionLoopDist_triangle e.1 e.2 s.time t.time u.time))).sets =
+      {s : Set (LoopCodingPoint e) | ∃ (C : ℝ), ∀ x ∈ sᶜ, ∀ y ∈ sᶜ, excursionLoopDist e.1 x.time y.time ≤ C} := by sorry
+theorem LoopCodingPoint.instPseudoMetricSpace._proof_4 : ∀ (e : LoopExcursion) (s : LoopCodingPoint e),
+    excursionLoopDist e.1 s.time s.time = 0 := by sorry
+theorem LoopCodingPoint.instPseudoMetricSpace._proof_5 : ∀ (e : LoopExcursion) (s t : LoopCodingPoint e),
+    excursionLoopDist e.1 s.time t.time = excursionLoopDist e.1 t.time s.time := by sorry
+theorem LoopCodingPoint.instPseudoMetricSpace._proof_6 : ∀ (e : LoopExcursion) (s t u : LoopCodingPoint e),
+    excursionLoopDist e.1 s.time u.time ≤ excursionLoopDist e.1 s.time t.time + excursionLoopDist e.1 t.time u.time := by
+  sorry
+theorem LoopCodingPoint.instPseudoMetricSpace._proof_7 : ∀ (e : LoopExcursion) (x y : LoopCodingPoint e),
+    0 ≤ excursionLoopDist e.1 x.time y.time := by sorry
+/-- The pseudometric `d` on `[0,1]`, with every field written out (the default `edist`, uniformity and bornology of a
+pseudometric space). -/
 instance LoopCodingPoint.instPseudoMetricSpace (e : LoopExcursion) :
     PseudoMetricSpace (LoopCodingPoint e) where
   dist s t := excursionLoopDist e.1 s.time t.time
-  dist_self s := excursionLoopDist_self e.1 e.2 s.time
-  dist_comm s t := excursionLoopDist_comm e.1 e.2 s.time t.time
-  dist_triangle s t u := excursionLoopDist_triangle e.1 e.2 s.time t.time u.time
+  dist_self := BGW.Looptrees.LoopCodingPoint.instPseudoMetricSpace._proof_4 e
+  dist_comm := BGW.Looptrees.LoopCodingPoint.instPseudoMetricSpace._proof_5 e
+  dist_triangle := BGW.Looptrees.LoopCodingPoint.instPseudoMetricSpace._proof_6 e
+  edist x y := ((NNReal.mk ((fun (s t : LoopCodingPoint e) => excursionLoopDist e.1 s.time t.time) x y)
+    (BGW.Looptrees.LoopCodingPoint.instPseudoMetricSpace._proof_7 e x y) : ℝ≥0) : ℝ≥0∞)
+  edist_dist := BGW.Looptrees.LoopCodingPoint.instPseudoMetricSpace._proof_1 e
+  toUniformSpace := UniformSpace.ofDist (fun (s t : LoopCodingPoint e) => excursionLoopDist e.1 s.time t.time)
+    (BGW.Looptrees.LoopCodingPoint.instPseudoMetricSpace._proof_4 e)
+    (BGW.Looptrees.LoopCodingPoint.instPseudoMetricSpace._proof_5 e)
+    (BGW.Looptrees.LoopCodingPoint.instPseudoMetricSpace._proof_6 e)
+  uniformity_dist := BGW.Looptrees.LoopCodingPoint.instPseudoMetricSpace._proof_2 e
+  toBornology := Bornology.ofDist (fun (s t : LoopCodingPoint e) => excursionLoopDist e.1 s.time t.time)
+    (BGW.Looptrees.LoopCodingPoint.instPseudoMetricSpace._proof_5 e)
+    (BGW.Looptrees.LoopCodingPoint.instPseudoMetricSpace._proof_6 e)
+  cobounded_sets := BGW.Looptrees.LoopCodingPoint.instPseudoMetricSpace._proof_3 e
 end
 /-- **Definition 2.3**: the looptree `([0,1]/∼, d)` coded by `e`, the metric quotient of `d`. -/
 abbrev CodedLooptree (e : LoopExcursion) := SeparationQuotient (LoopCodingPoint e)
@@ -558,11 +606,50 @@ structure Point (g : C(unitInterval, ℝ)) where
   /-- The represented time. -/
   time : unitInterval
 instance instNonemptyPoint (g : C(unitInterval, ℝ)) : Nonempty (Point g) := ⟨⟨0⟩⟩
+set_option backward.privateInPublic.warn false in
+open private dist_nonneg' from Mathlib.Topology.MetricSpace.Pseudo.Defs in
+theorem instPseudoMetricSpacePoint._proof_1 : ∀ (g : C(unitInterval, ℝ)) (x y : Point g),
+    ((NNReal.mk ((fun (s t : Point g) => codingDist g s.time t.time) x y)
+        (dist_nonneg' (x := x) (y := y) (fun (s t : Point g) => codingDist g s.time t.time)
+          (fun s => codingDist_self g s.time) (fun s t => codingDist_comm g s.time t.time)
+          (fun s t u => codingDist_triangle g s.time t.time u.time)) : ℝ≥0) : ℝ≥0∞) =
+      ENNReal.ofReal (codingDist g x.time y.time) := by sorry
+theorem instPseudoMetricSpacePoint._proof_2 : ∀ (g : C(unitInterval, ℝ)),
+    @uniformity (Point g) (UniformSpace.ofDist (fun (s t : Point g) => codingDist g s.time t.time)
+      (fun s => codingDist_self g s.time) (fun s t => codingDist_comm g s.time t.time)
+      (fun s t u => codingDist_triangle g s.time t.time u.time)) =
+      ⨅ (ε : ℝ), ⨅ (_ : ε > 0), 𝓟 {p : Point g × Point g | codingDist g p.1.time p.2.time < ε} := by sorry
+theorem instPseudoMetricSpacePoint._proof_3 : ∀ (g : C(unitInterval, ℝ)),
+    (@Bornology.cobounded (Point g) (Bornology.ofDist (fun (s t : Point g) => codingDist g s.time t.time)
+      (fun s t => codingDist_comm g s.time t.time) (fun s t u => codingDist_triangle g s.time t.time u.time))).sets =
+      {s : Set (Point g) | ∃ (C : ℝ), ∀ x ∈ sᶜ, ∀ y ∈ sᶜ, codingDist g x.time y.time ≤ C} := by sorry
+theorem instPseudoMetricSpacePoint._proof_4 : ∀ (g : C(unitInterval, ℝ)) (s : Point g),
+    codingDist g s.time s.time = 0 := by sorry
+theorem instPseudoMetricSpacePoint._proof_5 : ∀ (g : C(unitInterval, ℝ)) (s t : Point g),
+    codingDist g s.time t.time = codingDist g t.time s.time := by sorry
+theorem instPseudoMetricSpacePoint._proof_6 : ∀ (g : C(unitInterval, ℝ)) (s t u : Point g),
+    codingDist g s.time u.time ≤ codingDist g s.time t.time + codingDist g t.time u.time := by sorry
+theorem instPseudoMetricSpacePoint._proof_7 : ∀ (g : C(unitInterval, ℝ)) (x y : Point g),
+    0 ≤ codingDist g x.time y.time := by sorry
+/-- The coding pseudo-distance on the times, with every field written out (the default `edist`, uniformity and
+bornology of a pseudometric space). -/
 noncomputable instance instPseudoMetricSpacePoint (g : C(unitInterval, ℝ)) : PseudoMetricSpace (Point g) where
   dist s t := codingDist g s.time t.time
-  dist_self s := codingDist_self g s.time
-  dist_comm s t := codingDist_comm g s.time t.time
-  dist_triangle s t u := codingDist_triangle g s.time t.time u.time
+  dist_self := BGW.ContinuumTrees.Coding.instPseudoMetricSpacePoint._proof_4 g
+  dist_comm := BGW.ContinuumTrees.Coding.instPseudoMetricSpacePoint._proof_5 g
+  dist_triangle := BGW.ContinuumTrees.Coding.instPseudoMetricSpacePoint._proof_6 g
+  edist x y := ((NNReal.mk ((fun (s t : Point g) => codingDist g s.time t.time) x y)
+    (BGW.ContinuumTrees.Coding.instPseudoMetricSpacePoint._proof_7 g x y) : ℝ≥0) : ℝ≥0∞)
+  edist_dist := BGW.ContinuumTrees.Coding.instPseudoMetricSpacePoint._proof_1 g
+  toUniformSpace := UniformSpace.ofDist (fun (s t : Point g) => codingDist g s.time t.time)
+    (BGW.ContinuumTrees.Coding.instPseudoMetricSpacePoint._proof_4 g)
+    (BGW.ContinuumTrees.Coding.instPseudoMetricSpacePoint._proof_5 g)
+    (BGW.ContinuumTrees.Coding.instPseudoMetricSpacePoint._proof_6 g)
+  uniformity_dist := BGW.ContinuumTrees.Coding.instPseudoMetricSpacePoint._proof_2 g
+  toBornology := Bornology.ofDist (fun (s t : Point g) => codingDist g s.time t.time)
+    (BGW.ContinuumTrees.Coding.instPseudoMetricSpacePoint._proof_5 g)
+    (BGW.ContinuumTrees.Coding.instPseudoMetricSpacePoint._proof_6 g)
+  cobounded_sets := BGW.ContinuumTrees.Coding.instPseudoMetricSpacePoint._proof_3 g
 /-- The (compact) real tree coded by `g`: the metric quotient of the coding pseudo-distance. -/
 abbrev Space (g : C(unitInterval, ℝ)) : Type := SeparationQuotient (Point g)
 instance instCompactSpaceSpace (g : C(unitInterval, ℝ)) : CompactSpace (Space g) := by
@@ -623,15 +710,58 @@ noncomputable def BGW.Skorokhod.stepPath (x : List ℤ) (B : ℝ) : D 1 ℝ wher
   toFun t := ((x.take ⌊(x.length : ℝ) * t⌋₊).sum : ℝ) / B
   isCadlag' := BGW.Skorokhod.stepPath._proof_1 x B
 namespace SimpleGraph
+theorem Connected.metricSpace._proof_1.{u_1} : ∀ {V : Type u_1} {G : SimpleGraph V} (u : V),
+    (G.dist u u : ℝ) = 0 := by sorry
+theorem Connected.metricSpace._proof_2.{u_1} : ∀ {V : Type u_1} {G : SimpleGraph V} (u v : V),
+    (G.dist u v : ℝ) = (G.dist v u : ℝ) := by sorry
+theorem Connected.metricSpace._proof_3.{u_1} : ∀ {V : Type u_1} {G : SimpleGraph V}, G.Connected →
+    ∀ (u v w : V), (G.dist u w : ℝ) ≤ (G.dist u v : ℝ) + (G.dist v w : ℝ) := by sorry
+set_option backward.privateInPublic.warn false in
+open private dist_nonneg' from Mathlib.Topology.MetricSpace.Pseudo.Defs in
+theorem Connected.metricSpace._proof_4.{u_1} : ∀ {V : Type u_1} {G : SimpleGraph V} (hG : G.Connected) (x y : V),
+    ((NNReal.mk ((fun (u v : V) => (G.dist u v : ℝ)) x y)
+        (dist_nonneg' (x := x) (y := y) (fun (u v : V) => (G.dist u v : ℝ))
+          (fun u => @SimpleGraph.Connected.metricSpace._proof_1 V G u)
+          (fun u v => @SimpleGraph.Connected.metricSpace._proof_2 V G u v)
+          (fun u v w => @SimpleGraph.Connected.metricSpace._proof_3 V G hG u v w)) : ℝ≥0) : ℝ≥0∞) =
+      ENNReal.ofReal (G.dist x y : ℝ) := by sorry
+theorem Connected.metricSpace._proof_5.{u_1} : ∀ {V : Type u_1} {G : SimpleGraph V} (hG : G.Connected),
+    @uniformity V (UniformSpace.ofDist (fun (u v : V) => (G.dist u v : ℝ))
+      (fun u => @SimpleGraph.Connected.metricSpace._proof_1 V G u)
+      (fun u v => @SimpleGraph.Connected.metricSpace._proof_2 V G u v)
+      (fun u v w => @SimpleGraph.Connected.metricSpace._proof_3 V G hG u v w)) =
+      ⨅ (ε : ℝ), ⨅ (_ : ε > 0), 𝓟 {p : V × V | (G.dist p.1 p.2 : ℝ) < ε} := by sorry
+theorem Connected.metricSpace._proof_6.{u_1} : ∀ {V : Type u_1} {G : SimpleGraph V} (hG : G.Connected),
+    (@Bornology.cobounded V (Bornology.ofDist (fun (u v : V) => (G.dist u v : ℝ))
+      (fun u v => @SimpleGraph.Connected.metricSpace._proof_2 V G u v)
+      (fun u v w => @SimpleGraph.Connected.metricSpace._proof_3 V G hG u v w))).sets =
+      {s : Set V | ∃ (C : ℝ), ∀ x ∈ sᶜ, ∀ y ∈ sᶜ, (G.dist x y : ℝ) ≤ C} := by sorry
+theorem Connected.metricSpace._proof_8.{u_1} : ∀ {V : Type u_1} {G : SimpleGraph V}, G.Connected →
+    ∀ (x y : V), 0 ≤ (G.dist x y : ℝ) := by sorry
+theorem Connected.metricSpace._proof_9.{u_1} : ∀ {V : Type u_1} {G : SimpleGraph V}, G.Connected →
+    ∀ {u v : V}, (G.dist u v : ℝ) = 0 → u = v := by sorry
 variable {V : Type*} {G : SimpleGraph V}
-/-- The path metric of a connected simple graph: the real cast of `SimpleGraph.dist`. -/
+/-- The path metric of a connected simple graph: the real cast of `SimpleGraph.dist`, with every field written out
+(the default `edist`, uniformity and bornology of a pseudometric space). -/
 @[instance_reducible] noncomputable def Connected.metricSpace (hG : G.Connected) :
     MetricSpace V where
   dist u v := (G.dist u v : ℝ)
-  dist_self u := by simp
-  dist_comm u v := by rw [SimpleGraph.dist_comm]
-  dist_triangle u v w := by exact_mod_cast hG.dist_triangle
-  eq_of_dist_eq_zero {u v} h := hG.dist_eq_zero_iff.1 (by exact_mod_cast h)
+  dist_self u := @SimpleGraph.Connected.metricSpace._proof_1 V G u
+  dist_comm u v := @SimpleGraph.Connected.metricSpace._proof_2 V G u v
+  dist_triangle u v w := @SimpleGraph.Connected.metricSpace._proof_3 V G hG u v w
+  edist x y := ((NNReal.mk ((fun (u v : V) => (G.dist u v : ℝ)) x y)
+    (@SimpleGraph.Connected.metricSpace._proof_8 V G hG x y) : ℝ≥0) : ℝ≥0∞)
+  edist_dist := @SimpleGraph.Connected.metricSpace._proof_4 V G hG
+  toUniformSpace := UniformSpace.ofDist (fun (u v : V) => (G.dist u v : ℝ))
+    (fun u => @SimpleGraph.Connected.metricSpace._proof_1 V G u)
+    (fun u v => @SimpleGraph.Connected.metricSpace._proof_2 V G u v)
+    (fun u v w => @SimpleGraph.Connected.metricSpace._proof_3 V G hG u v w)
+  uniformity_dist := @SimpleGraph.Connected.metricSpace._proof_5 V G hG
+  toBornology := Bornology.ofDist (fun (u v : V) => (G.dist u v : ℝ))
+    (fun u v => @SimpleGraph.Connected.metricSpace._proof_2 V G u v)
+    (fun u v w => @SimpleGraph.Connected.metricSpace._proof_3 V G hG u v w)
+  cobounded_sets := @SimpleGraph.Connected.metricSpace._proof_6 V G hG
+  eq_of_dist_eq_zero := @SimpleGraph.Connected.metricSpace._proof_9 V G hG
 end SimpleGraph
 namespace BGW.Looptrees
 /-- The number of children `k_u` of the vertex `u` (`0` if `u` is not a vertex). -/

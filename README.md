@@ -3,7 +3,7 @@
 [![CI](https://github.com/igor-kortchemski/random-stable-looptrees/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/random-stable-looptrees/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
 December 2026: a local run of the Comparator tools (statement comparison, axiom check,
-`leanchecker` and NanoDa replay) on release `v1.0.1` passed; the official Palomar preflight has
+`leanchecker` and NanoDa replay) on release `v1.0.2` passed; the official Palomar preflight has
 not been run. The CI badge above shows the build of the current `main`.
 
 Lean 4 formalization of *Random stable looptrees* by Nicolas Curien and Igor Kortchemski

@@ -134,7 +134,7 @@ review:
     review and approval. Every proof, including the direct applications of
     library theorems, was re-audited by a reviewer from a different model family
     than the proof's author. A local run of the Comparator tools (statement
-    comparison, axiom check, leanchecker and NanoDa replay) on release v1.0.1
+    comparison, axiom check, leanchecker and NanoDa replay) on release v1.0.2
     passed; the official Palomar preflight has not been run; CI has not run
     yet.
 alignment:
